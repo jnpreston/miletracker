@@ -1,0 +1,11 @@
+[Unit]
+Description=Python web app
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/webapp
+ExecStart=/opt/webapp/venv/bin/gunicorn -b 0.0.0.0:5000 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
